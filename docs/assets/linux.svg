@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 32" width="136" height="32">
+  <title>Linux</title>
+  <rect width="136" height="32" rx="7" fill="#15384e"/>
+  <g transform="translate(22 0)">
+  <path d="m14 10 6 6-6 6m8 0h7" fill="none" stroke="#95f6df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text font-family="Arial,sans-serif" fill="#f2fbff" x="42" y="21" font-size="14" font-weight="bold">Linux</text>
+  </g>
+</svg>

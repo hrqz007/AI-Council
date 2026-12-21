@@ -21,15 +21,15 @@
   },
   {
     "path": "LICENSE",
-    "sha256": "3022331458e658381afc89da9db1bffb0dff7fd67fa2ced3dc8cb3264bff1fe7"
+    "sha256": "1e0a89dc8a7299bf5a11902de1534261a769ecf49192c934b834ff24e6f1bf4f"
   },
   {
     "path": "README.en.md",
-    "sha256": "b32f1bf838895c31b452ee9c3689896dabbe842be62778ab41bae5c05b8c52f8"
+    "sha256": "7baf5d09c688899d038445fe767e955692483b7820a1d0c7d22d987679d69770"
   },
   {
     "path": "README.md",
-    "sha256": "15623fb8769a32d50cb6a32caed820707a9545a61316b86ff552fc59aa0abd92"
+    "sha256": "71d8b61deb7cfbeda3e86dac7e03e5042e502efc5710bf061e9e44df082881ac"
   },
   {
     "path": "SECURITY.md",
@@ -758,6 +758,26 @@
   {
     "path": "docs/SELF-HOST.md",
     "sha256": "e1534e953e3a479bdad3582d08a09de4f467f8d6305bbcfa13dd629fdd8c9cbc"
+  },
+  {
+    "path": "docs/assets/council.svg",
+    "sha256": "0a360d2476d1cd4e6005c6a83d12921dc8c9adae68644379eb86c0066606fc4a"
+  },
+  {
+    "path": "docs/assets/download.svg",
+    "sha256": "1877f5154e01e7c551cf8ff3e6e556c39cccf475e20fc9e52f107630ac5cecba"
+  },
+  {
+    "path": "docs/assets/license.svg",
+    "sha256": "1aeb43785654730be7f4ca9769570396699bbe6562ee88b4af18b88a50491545"
+  },
+  {
+    "path": "docs/assets/linux.svg",
+    "sha256": "22e2da55875c7b540e26190c02efb67cbfafaea24eda5b0bff25fa7114e402c9"
+  },
+  {
+    "path": "docs/assets/mcp.svg",
+    "sha256": "3b2fbd0c55d845a6d0c8a23012cdaf377b7bd598bb9f31dbd9db9e36ca282c79"
   },
   {
     "path": "docs/translation-recovery-runner.md",
@@ -2453,7 +2473,7 @@
   },
   {
     "path": "scripts/check-release.mjs",
-    "sha256": "3f6ff7120484255c791f9bd30cec47eb274bb06957b4f46a984bf3d96269df8e"
+    "sha256": "b1d1c53665aba5c9c6d001e82082c6b1301b43761fd3cd3e25991bc7e1032952"
   },
   {
     "path": "scripts/configure-site.mjs",

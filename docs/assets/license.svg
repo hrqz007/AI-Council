@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 32" width="136" height="32">
+  <title>MITNC-1.0</title>
+  <rect width="136" height="32" rx="7" fill="#15384e"/>
+  <g transform="translate(6 0)">
+  <path d="M21 7v17m-6 0h12M13 11h16m-16 0-4 8h8zm16 0-4 8h8z" stroke="#ffda94" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text font-family="Arial,sans-serif" fill="#f2fbff" x="44" y="21" font-size="14" font-weight="bold">MITNC-1.0</text>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 32" width="136" height="32">
+  <title>Download v1.1.0 ZIP</title>
+  <rect width="136" height="32" rx="7" fill="#087168"/>
+  <g transform="translate(-1 0)">
+  <path d="M19 8v11m-5-5 5 5 5-5M11 19v4h16v-4" stroke="#fff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94 7v18" stroke="#99e6d4" opacity=".5"/>
+  <text font-family="Arial,sans-serif" fill="#fff" font-size="14" font-weight="bold" y="21"><tspan x="38">v1.1.0</tspan><tspan x="104" letter-spacing="1">ZIP</tspan></text>
+  </g>
+</svg>

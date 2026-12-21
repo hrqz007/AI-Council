@@ -15,7 +15,7 @@ assert.deepEqual(specs,{...pkg.dependencies,...pkg.devDependencies},'Review pack
 const required=['clients/selfhost_stdio.py','selfhost/main.mjs','selfhost/bindings.mjs','selfhost/storage.mjs','selfhost/server.mjs','selfhost/identity.mjs','selfhost/snapshot.py','docs/SELF-HOST.md','scripts/selfhost.sh','tests/selfhost.test.mjs','.openai/hosting.example.json','LICENSE','README.md','AGENTS.md','docs/INSTALL.md','docs/CLIENTS.md','THIRD_PARTY_NOTICES.md','pnpm-lock.yaml','app/mcp/route.ts','tests/release-worker.test.mjs','lib/initialize-workspace.ts'];
 for(const name of required)assert(paths.has(name),name);
 const license=readFileSync('LICENSE');
-assert.equal(createHash('sha1').update('blob '+license.length+'\0').update(license).digest('hex'),'ccdad08b3d318ed981b3404d72e2b59594e4214d','Unexpected LICENSE text');
+assert.equal(createHash('sha1').update('blob '+license.length+'\0').update(license).digest('hex'),'f858782ade14ba370d5ad5f7fbdeb6d9db9e944d','Unexpected LICENSE text');
 assert.deepEqual(JSON.parse(readFileSync('.openai/hosting.example.json')),{d1:'DB',r2:'BUCKET',capabilities:['mcp']});
 const blocked=[
  /\b(?:hf_|hb_|gh[pousr]_|github_pat_|sk-proj-|sk-)[A-Za-z0-9_-]{22,}/,

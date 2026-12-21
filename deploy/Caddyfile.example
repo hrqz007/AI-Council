@@ -1,0 +1,9 @@
+# Optional. Use an exclusive hostname and private network policy.
+# Replace the example domain and set COUNCIL_ORIGIN to its exact HTTPS origin.
+council.example.invalid {
+    reverse_proxy 127.0.0.1:18791 {
+        header_up Host {host}
+        header_up -OAI-Authenticated-User-Id
+        header_up -OAI-Authenticated-User-Email
+    }
+}

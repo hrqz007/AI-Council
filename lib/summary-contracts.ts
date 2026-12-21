@@ -1,0 +1,1 @@
+export const summaryFields={research_question:'当前问题与目标',confirmed_facts:'已核实事实（附证据来源）',open_questions:'未验证假设与争议',rejected_explanations:'已否决的解释（保留理由）',latest_decision:'最新阶段结论 / 初步分析',next_steps:'下一步工作',key_files:'重要文件 ID / 链接',final_decision:'Owner 的最终决定（注明 Owner 决定来源）'};

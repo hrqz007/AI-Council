@@ -1,0 +1,1 @@
+ALTER TABLE `topic_summaries` ADD `source_version_id` text;

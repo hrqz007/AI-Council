@@ -1,0 +1,11 @@
+[Unit]
+Description=Resume eligible paper translations every five minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=5min
+AccuracySec=30s
+Unit=forum-translation-recovery.service
+
+[Install]
+WantedBy=timers.target

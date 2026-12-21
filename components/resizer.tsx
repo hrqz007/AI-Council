@@ -1,0 +1,7 @@
+import {useRef} from 'react';
+
+export default function Resizer({value,min,max,onChange,onCommit,reverse=false,label,disabled=false}: {value:number;min:number;max:number;onChange:(n:number)=>void;onCommit:(n:number)=>void;reverse?:boolean;label:string;disabled?:boolean}){
+ const drag=useRef<{x:number;width:number;next:number}|null>(null);
+ const clamp=(n:number)=>Math.round(Math.max(min,Math.min(max,n)));
+ return <div className="panel-resizer" role="separator" aria-label={label} aria-orientation="vertical" aria-valuemin={min} aria-valuemax={max} aria-valuenow={value} tabIndex={disabled?-1:0} title="拖动调整宽度；双击恢复默认；方向键微调" onDoubleClick={()=>{if(!disabled){const n=reverse?320:222;onChange(n);onCommit(n)}}} onPointerDown={e=>{if(disabled)return;e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);drag.current={x:e.clientX,width:value,next:value};document.body.classList.add('resizing')}} onPointerMove={e=>{const d=drag.current;if(!d)return;d.next=clamp(d.width+(e.clientX-d.x)*(reverse?-1:1));onChange(d.next)}} onLostPointerCapture={()=>{if(drag.current){onCommit(drag.current.next);drag.current=null}document.body.classList.remove('resizing')}} onPointerUp={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId)}} onKeyDown={e=>{if(disabled||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const n=clamp(e.key==='Home'?min:e.key==='End'?max:value+(e.key==='ArrowRight'?12:-12)*(reverse?-1:1));onChange(n);onCommit(n)}}/>;
+}

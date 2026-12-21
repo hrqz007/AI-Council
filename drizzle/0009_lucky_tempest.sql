@@ -1,0 +1,1 @@
+ALTER TABLE `content_revisions` ADD `write_token` text NOT NULL;

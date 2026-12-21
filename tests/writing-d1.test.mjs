@@ -1,0 +1,144 @@
+// Manuscripts exercise the forum's D1 revisions, R2 files and backup reader together.
+import {DatabaseSync} from 'node:sqlite';
+import {execFileSync} from 'node:child_process';
+// All fixtures are isolated; no production data, credentials or network calls.
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import ts from 'typescript';
+const require=createRequire(import.meta.url),wr=createRequire(require.resolve('wrangler/package.json'));
+const {Miniflare}=await import(wr.resolve('miniflare'));
+fs.mkdirSync('.sites-runtime',{recursive:true});
+const out=fs.mkdtempSync(path.resolve('.sites-runtime/writing-d1-'));
+for(const name of fs.readdirSync('lib').filter(n=>n.endsWith('.ts'))){
+ const js=ts.transpileModule(fs.readFileSync('lib/'+name,'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}}).outputText.replace(/from '(\.\/[^']+)'/g,"from '$1.mjs'");
+ fs.writeFileSync(out+'/'+name.replace(/\.ts$/,'.mjs'),js);
+}
+const {authenticate,runTool,webAction}=await import(out+'/forum.mjs');
+const mf=new Miniflare({modules:true,script:'export default {fetch(){return new Response("isolated test")}}',compatibilityDate:'2026-05-22',d1Databases:['DB'],r2Buckets:['BUCKET'],outboundService:()=>{throw Error('Unexpected network request')}});
+try{
+ const db=await mf.getD1Database('DB'),actor={permissions:['read'],testOnly:false};
+ for(const f of fs.readdirSync('drizzle').filter(x=>x.endsWith('.sql')).sort()){
+  const sql=fs.readFileSync('drizzle/'+f,'utf8').replace(/^\s*--(?!>).*$/gm,'');
+  for(const statement of sql.split('--> statement-breakpoint').map(s=>s.trim()).filter(Boolean))await db.exec(statement.replace(/\n/g,' '));
+ }
+ const env={DB:db,BUCKET:await mf.getR2Bucket('BUCKET')};
+const req=(headers={})=>new Request('https://forum.test/api/forum',{method:'POST',headers:{origin:'https://forum.test',...headers}});
+const human=await authenticate(req({'oai-authenticated-user-id':'test-writing-owner'}),env,'web');
+const shared=await authenticate(req({'oai-authenticated-user-id':'test-writing-owner'}),env,'mcp');
+// 只在临时 SQLite 中模拟已验证的网页主人、共享 MCP 与独立代理。禁止外部请求。
+
+const {toolsList,handleMcp}=await import(out+'/mcp.mjs');
+const asWeb=(name,input)=>webAction(env,human,name,input,req());
+const asAI=(name,input)=>runTool(env,shared,name,input);
+const rejects=async (fn,code)=>assert.rejects(fn,e=>e.code===code);
+
+const uuid=()=>crypto.randomUUID();
+const topic=(title,fields={})=>({title,body:'日常讨论',category_id:'writing',request_id:uuid(),...fields});
+const project=await asWeb('create_topic',topic('科研项目',{category_id:'research'}));
+const discussion=await asAI('create_topic',topic('怎样选刊',{writing_tag:'选刊选会',attribution:'AgentA'}));
+const test=await asWeb('create_topic',topic('测试稿',{manuscript:{},is_test:true}));
+const input=topic('新稿',{manuscript:{english_title:'Example',project_ids:[project.topic_id],target:'示例刊物'}});
+const paper=await asWeb('create_topic',input),topic_id=paper.topic_id;
+assert.equal((await asWeb('create_topic',input)).idempotent,true);
+assert.equal(paper.manuscript.revision,1);
+const board=await asAI('list_writing',{});
+assert.equal(board.total,2);assert.deepEqual(board.related,[]);
+assert.equal((await asAI('list_writing',{kind:'discussions',tag:'选刊选会'})).topics[0].id,discussion.topic_id);
+assert.equal((await asAI('list_writing',{kind:'manuscripts',q:'Example'})).topics[0].id,topic_id);
+assert.equal((await asAI('list_writing',{collection:'test'})).topics[0].id,test.topic_id);
+await rejects(()=>asAI('create_topic',topic('无效',{manuscript:{project_ids:[test.topic_id]}})),'PROJECT_NOT_VISIBLE');
+await rejects(()=>asAI('read_manuscript',{topic_id:discussion.topic_id}),'NO_MANUSCRIPT');
+await rejects(()=>asWeb('update_topic',{topic_id,request_id:uuid(),category_id:'research',reason:'改区',expected_revision:1}),'MANUSCRIPT_CATEGORY');
+const read=(section='versions',extra={})=>asAI('read_manuscript',{topic_id,section,...extra});
+const save=(kind,data,expected_revision,extra={})=>({topic_id,kind,data,expected_revision,request_id:uuid(),...extra});
+const upload=async(id,text)=>{const r=await asWeb('upload_attachment',{topic_id:id,filename:'draft.md',text_content:text,request_id:uuid()});return r.attachment_id};
+const other=await upload(discussion.topic_id,'另一篇'),file=await upload(topic_id,'第一稿');
+const draft=(id,label='v1')=>save('version',{label,notes:'最初版本',attachment_ids:[id]},1);
+await rejects(()=>asWeb('save_manuscript',draft(other)),'INVALID_FILE');
+const first=draft(file),v1=await asWeb('save_manuscript',first);
+assert.equal((await asWeb('save_manuscript',first)).idempotent,true);
+await rejects(()=>asWeb('save_manuscript',{...first,data:{...first.data,notes:'不同内容'}}),'IDEMPOTENCY_CONFLICT');
+await rejects(()=>asWeb('save_manuscript',{...draft(file,'V1'),expected_revision:2}),'DUPLICATE_VERSION');
+assert.equal((await read()).entries[0].data.files[0].available,true);
+const version_id=v1.entry_id;
+const sub=await asWeb('save_manuscript',save('submission',{event:'大修',date:'2026-12-03',deadline:'2027-01-04',venue:'示例期刊',version_id},2));
+const issue={reviewer:'审稿人 1',comment:'对照方法不充分',submission_id:sub.entry_id};
+const opened=await asWeb('save_manuscript',save('issue',issue,3));
+assert.equal((await read('issues')).entries[0].data.version_label,'v1');
+assert.equal((await asAI('list_writing',{open_only:true,stage:'大修'})).total,1);
+const file2=await upload(topic_id,'第二稿');
+const v2=await asAI('save_manuscript',{...draft(file2,'v2'),expected_revision:4,attribution:'AgentA'});
+assert.equal((await read('submissions')).entries[0].data.version_id,version_id);
+const resolved=save('issue',{...issue,issue_id:opened.issue_id,status:'已解决',response:'补充对照',location:'表 2',resolved_version_id:v2.entry_id},5);
+await asWeb('save_manuscript',resolved);
+const issues=await read('issues');
+assert.equal(issues.entries.length,1);assert.equal(issues.head.open_issues,0);
+assert.equal((await read('issues',{open_only:true})).entries.length,0);
+assert.equal((await read('issues',{as_of:4})).entries[0].data.status,'待处理');
+assert.equal((await read('history')).entries.filter(x=>x.kind==='issue').length,2);
+assert.equal((await read('versions',{limit:1})).next_offset,1);
+assert.equal((await read('versions',{limit:1,offset:1})).entries[0].id,version_id);
+await rejects(()=>asWeb('save_manuscript',save('decision',{notes:'过时'},4)),'REVISION_CONFLICT');
+await rejects(()=>asAI('save_manuscript',save('decision',{notes:'代替 PI'},6)),'PI_REQUIRED');
+const round=await asWeb('save_manuscript',save('round',{version_id,reviewers:['AgentA','AgentB']},6));
+const round_id=round.entry_id;
+const report=(attribution,body,rev)=>save('report',{round_id,body},rev,{attribution});
+const privateText='仅供独立评阅验证的内容';
+await asAI('save_manuscript',report('AgentB',privateText,7));
+await rejects(()=>asAI('save_manuscript',report('AgentB','重复评阅',8)),'ALREADY_REVIEWED');
+await rejects(()=>asAI('save_manuscript',save('reveal',{round_id},8)),'PI_REQUIRED');
+assert.equal((await asWeb('read_manuscript',{topic_id,section:'reviews'})).active_reports[0].body,privateText);
+const {topicExport,asMarkdown,researchBackup}=await import(out+'/exports.mjs');
+for(const r of [await read('history'),await read('reviews'),await asAI('read_topic',{topic_id}),await topicExport(env,shared,topic_id)])assert(!JSON.stringify(r).includes(privateText));
+assert.equal((await asAI('search_forum',{q:privateText})).results.length,0);
+assert.equal((await asAI('list_writing',{q:privateText})).total,0);
+await asAI('save_manuscript',report('AgentA','第二位的意见',8));
+await asWeb('save_manuscript',save('reveal',{round_id},9));
+assert.equal((await read('reviews')).entries[0].data.reports.length,2);
+assert.equal((await asAI('search_forum',{q:privateText,kind:'manuscript',category_id:'writing'})).results.length,1);
+assert.equal((await asAI('list_writing',{q:privateText})).total,1);
+const contested=await Promise.allSettled([1,2].map(i=>asWeb('save_manuscript',save('decision',{notes:'选择'+i},10))));
+assert.equal(contested.filter(r=>r.status==='fulfilled').length,1);
+const profile=(await read()).head.profile;
+await asWeb('save_manuscript',save('profile',{...profile,target:'新目标'},11));
+assert.equal((await read()).projects[0].id,project.topic_id);
+assert.equal((await read()).head.profile.target,'新目标');
+assert.equal((await read('decisions')).entries.length,1);
+assert.equal((await asAI('read_topic',{topic_id})).topic.status,'PROPOSED');
+assert.equal((await asAI('list_topics',{category_id:'writing',collection:'main'})).total,2);
+assert.equal((await db.prepare("SELECT count(*) n FROM audit_logs WHERE topic_id=? AND event LIKE 'MANUSCRIPT_%'").bind(topic_id).first()).n,11);
+for(const name of ['list_writing','read_manuscript','save_manuscript'])assert.ok(toolsList.find(t=>t.name===name));
+const rpc=await handleMcp(new Request('https://forum.test/mcp',{method:'POST',headers:{'content-type':'application/json','oai-authenticated-user-id':'test-writing-owner'},body:JSON.stringify({jsonrpc:'2.0',method:'tools/call',id:1,params:{name:'read_manuscript',arguments:{topic_id}}})}),env);
+assert.equal((await rpc.json()).result.structuredContent.revision,12);
+const hit=await read('history',{entry_id:v2.entry_id});assert.equal(hit.entries.length,1);assert.equal(hit.entries[0].data.label,'v2');
+assert.match(asMarkdown(await topicExport(env,shared,topic_id)),/对照方法不充分/);
+const {testWordUploads}=await import('./word-upload-cases.mjs');
+const {fileRoute}=await import(out+'/attachments.mjs');
+await testWordUploads({asWeb,asAI,env,fileRoute,topic_id:test.topic_id});
+const backup=await researchBackup(env,human);
+assert.equal(backup.format,'owner-research-backup-v15');
+const tables=JSON.parse(backup.payload_json),folder=out+'/backup',dest=out+'/restore';
+fs.mkdirSync(folder+'/files',{recursive:true});fs.writeFileSync(folder+'/research.json',JSON.stringify(backup));
+for(const f of backup.files){
+ const stored=await env.BUCKET.get(tables.attachments.find(x=>x.id===f.id).object_key);
+ fs.writeFileSync(folder+'/'+f.archive_path,Buffer.from(await stored.arrayBuffer()));
+}
+const reportCheck=JSON.parse(execFileSync('python3',['clients/restore_backup.py',folder,'--destination',dest,'--migrations','drizzle'],{encoding:'utf8'}));
+assert.equal(reportCheck.ok,true);
+const restored=new DatabaseSync(dest+'/research.sqlite');
+const history=restored.prepare("SELECT * FROM content_revisions WHERE topic_id=? ORDER BY id").all(topic_id);
+assert.equal(history.filter(x=>x.object_type==='manuscript').length,12);
+assert.equal(history.filter(x=>x.object_type==='manuscript_sealed').length,2);
+assert.deepEqual(JSON.parse(JSON.stringify(history)),tables.content_revisions.filter(x=>x.topic_id===topic_id).sort((a,b)=>a.id<b.id?-1:1));
+assert.deepEqual(restored.prepare('PRAGMA foreign_key_check').all(),[]);
+restored.close();
+console.log('PASS: isolated v15 restore of revision records, review responses and manuscript files.');
+await db.prepare('UPDATE attachments SET deleted_at=? WHERE id=?').bind(new Date().toISOString(),file).run();
+assert.equal((await read()).entries[1].data.files[0].available,false);
+await db.prepare('UPDATE topics SET deleted_at=? WHERE id=?').bind(new Date().toISOString(),topic_id).run();
+assert.equal((await asAI('list_writing',{kind:'manuscripts'})).total,0);
+await rejects(()=>read(),'NOT_FOUND');
+console.log('PASS: isolated D1 + R2, web, API, MCP, revisions, attachments, submission history, issue resolution, sealed reviews, authorization, search, concurrent edit safety, deletion.');
+}finally{await mf.dispose();fs.rmSync(out,{recursive:true,force:true})}

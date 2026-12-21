@@ -1,0 +1,251 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1791603082898,
+      "tag": "0000_red_vanisher",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1791604651178,
+      "tag": "0001_melted_ser_duncan",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1791609140329,
+      "tag": "0002_ancient_frank_castle",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1791609404551,
+      "tag": "0003_sour_kree",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1791610004937,
+      "tag": "0004_lovely_sage",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1791610211774,
+      "tag": "0005_brown_white_queen",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1791631943864,
+      "tag": "0006_lazy_iron_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1791633001465,
+      "tag": "0007_ambiguous_zodiak",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1791636633264,
+      "tag": "0008_neat_the_spike",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1791636789104,
+      "tag": "0009_lucky_tempest",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1791779237208,
+      "tag": "0010_tearful_luminals",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1791818819878,
+      "tag": "0011_curly_the_liberteens",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1791856024435,
+      "tag": "0012_small_trauma",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1791866367639,
+      "tag": "0013_silky_susan_delgado",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1791883936885,
+      "tag": "0014_chubby_blue_shield",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1791887156625,
+      "tag": "0015_ordinary_jack_flag",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1791958071923,
+      "tag": "0016_mixed_eternity",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1792252927310,
+      "tag": "0017_paper_document_recycle",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1792252985366,
+      "tag": "0018_synthesis_recycle_uniqueness",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1792288085221,
+      "tag": "0019_deepseek_agent",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1792289639971,
+      "tag": "0020_agent_monthly_budget",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1792290168266,
+      "tag": "0021_agent_emergency_stop",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1792290168267,
+      "tag": "0022_agent_context_notes",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1792290168268,
+      "tag": "0023_agent_discussion_memory",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1792290168269,
+      "tag": "0024_deepseek_focused_analysis",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "6",
+      "when": 1792324176047,
+      "tag": "0025_discussion_workbench",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "6",
+      "when": 1792325158380,
+      "tag": "0026_knowledge_workspace",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "6",
+      "when": 1792339675457,
+      "tag": "0027_backup_coverage",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "6",
+      "when": 1792536017026,
+      "tag": "0028_download_version",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "6",
+      "when": 1792814733443,
+      "tag": "0029_paper_library_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "6",
+      "when": 1793102400000,
+      "tag": "0030_paper_delivery",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "6",
+      "when": 1793505600000,
+      "tag": "0031_openai_translation",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "6",
+      "when": 1793721600000,
+      "tag": "0032_paper_auto_translation",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "6",
+      "when": 1793836800000,
+      "tag": "0033_primary_pdf_translation_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "6",
+      "when": 1793836800001,
+      "tag": "0034_translation_unit_dispatch",
+      "breakpoints": true
+    }
+  ]
+}

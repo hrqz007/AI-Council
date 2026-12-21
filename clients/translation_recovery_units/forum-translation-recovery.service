@@ -1,0 +1,16 @@
+[Unit]
+Description=Advance the forum's authorized paper translation queue
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+EnvironmentFile=/etc/forum-translation-recovery/credentials.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /opt/forum-translation-recovery/translation_recovery.py
+TimeoutStartSec=6min

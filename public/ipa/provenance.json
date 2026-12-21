@@ -1,0 +1,29 @@
+{
+  "retrieved": "2026-10-14",
+  "files": [
+    {
+      "source": "https://raw.githubusercontent.com/open-dict-data/ipa-dict/master/data/en_US.txt",
+      "sha256": "2af6f154a5c363275f052d1f85acedef38ed185ca9745aa4314be77f6b70de67",
+      "local": "public/ipa/en_US.txt.gz",
+      "bytes": 3180267
+    },
+    {
+      "source": "https://raw.githubusercontent.com/open-dict-data/ipa-dict/master/README.md",
+      "sha256": "7251a8159f6d1d1a981ae5e79e616e3c7181950c1b6023042a727056a47e87a0",
+      "local": "public/ipa/README.md",
+      "bytes": 15495
+    },
+    {
+      "source": "https://raw.githubusercontent.com/open-dict-data/ipa-dict/master/LICENSE",
+      "sha256": "2c6a7e4c71f834a8fc0114fa4f65ca85e80bc4b4dc7ed08746963a09a7b0d177",
+      "local": "public/ipa/LICENSE",
+      "bytes": 1073
+    }
+  ],
+  "distribution": {
+    "entry_count": 125927,
+    "compressed_bytes": 872334,
+    "compressed_sha256": "e723e84c6a3caa158ceaefd689ebfade9547ad2429c79a1d2d170603f0a6b758",
+    "normalization": "Upstream UTF-8 TSV contents retained without modifications; gzip container only."
+  }
+}

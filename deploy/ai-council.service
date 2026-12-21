@@ -1,0 +1,22 @@
+[Unit]
+Description=AI Council private single-owner service
+After=network.target
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=%h/ai-council
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=COUNCIL_DATA=%h/.local/share/ai-council
+Environment=COUNCIL_PORT=18791
+EnvironmentFile=-%h/.config/ai-council/runtime.env
+ExecStart=/usr/bin/bash scripts/selfhost.sh start
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=40
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

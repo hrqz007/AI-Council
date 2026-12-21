@@ -1,0 +1,709 @@
+/* Settings-only layout; all surfaces follow the existing reading theme. */
+.access-settings {
+  width: 100%;
+  max-width: 1180px;
+  padding-bottom: 24px;
+  min-width: 0;
+}
+
+.access-settings .access-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.access-settings .access-stat {
+  min-width: 0;
+  min-height: 88px;
+  padding: 18px;
+  gap: 13px;
+  justify-content: flex-start;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.access-settings .access-stat > svg:first-child {
+  color: var(--accent-dark);
+  flex-shrink: 0;
+}
+
+.access-settings .access-stat > span {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.access-settings .access-stat small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.access-settings .access-stat strong {
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.access-settings .access-stat > svg:last-child {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.access-settings .access-stat:hover {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+
+.access-settings .access-nav {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  margin: 0 0 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.access-settings .access-nav button {
+  flex: 1 0 auto;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 10px 15px;
+  min-height: 44px;
+  color: var(--muted);
+  background: transparent;
+  white-space: nowrap;
+}
+
+.access-settings .access-nav button[aria-selected="true"] {
+  color: var(--accent-dark);
+  border-color: var(--line);
+  background: var(--white);
+  font-weight: 650;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+.access-settings .access-nav button:hover,
+.access-settings .access-subnav button:hover {
+  color: var(--accent-dark);
+  background: var(--soft);
+}
+
+.access-settings .access-panel,
+.access-settings .access-model-panel {
+  min-width: 0;
+}
+
+.access-settings .access-panel[hidden],
+.access-settings .access-model-panel[hidden] {
+  display: none !important;
+}
+
+.access-settings .access-section-heading {
+  margin-bottom: 21px;
+}
+
+.access-settings .access-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--accent-dark);
+  letter-spacing: .08em;
+  margin-bottom: 5px;
+}
+
+.access-settings .access-section-heading h2 {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.access-settings .access-section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.access-settings .access-two-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.access-settings .access-card,
+.access-settings .settings-section {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0 0 20px;
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.access-settings .access-card:last-child,
+.access-settings .settings-section:last-child {
+  margin-bottom: 0;
+}
+
+.access-settings .access-card-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.access-settings .access-card-heading > svg {
+  color: var(--accent-dark);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.access-settings .access-card-heading > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.access-settings .access-card-heading h2,
+.access-settings .access-card-heading h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.access-settings .access-card-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.access-settings .settings-section > h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.access-settings .settings-section > p,
+.access-settings .access-card > p,
+.access-settings .access-card li {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.access-settings .access-card ol,
+.access-settings .access-card ul {
+  color: var(--muted);
+}
+
+.access-settings .access-endpoint {
+  margin: 0 0 23px;
+}
+
+.access-settings .access-endpoint label {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.access-settings .access-copy-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.access-settings .access-copy-row input {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  background: var(--surface);
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 12px;
+  min-height: 44px;
+}
+
+.access-settings .access-copy-row button {
+  flex-shrink: 0;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.access-settings ol.access-step-list,
+.access-settings .access-step-list ol {
+  list-style: none;
+  counter-reset: access-step;
+  padding: 0;
+  margin: 20px 0 0;
+}
+
+.access-settings .access-step-list li {
+  display: flex;
+  gap: 13px;
+  margin: 0;
+  padding: 0 0 20px;
+  counter-increment: access-step;
+}
+
+.access-settings .access-step-list li:last-child {
+  padding-bottom: 0;
+}
+
+.access-settings .access-step-list li::before {
+  content: counter(access-step, decimal-leading-zero);
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--accent-dark);
+  background: var(--soft);
+  font-size: 11px;
+  font-weight: 650;
+  margin-top: 1px;
+}
+
+.access-settings .access-step-list b {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.access-settings .access-step-list p {
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.access-settings details {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  margin: 14px 0;
+  min-width: 0;
+}
+
+.access-settings details > summary {
+  cursor: pointer;
+  padding: 13px 15px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.access-settings details > summary::marker {
+  color: var(--accent);
+}
+
+.access-settings details > summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 7px;
+}
+
+.access-settings details[open] > summary {
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.access-settings details > :not(summary) {
+  margin-left: 16px;
+  margin-right: 16px;
+}
+
+.access-settings details > :last-child:not(summary) {
+  margin-bottom: 16px;
+}
+
+.access-settings .access-details-body {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.access-settings .access-details-body p:last-child {
+  margin-bottom: 0;
+}
+
+.access-settings .access-inline-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px 14px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  background: var(--surface);
+  border-radius: 8px;
+}
+
+.access-settings .access-inline-note > svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--accent-dark);
+}
+
+.access-settings .access-inline-note p {
+  margin: 0;
+}
+
+.access-settings .access-status-pill,
+.access-settings .access-token-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  padding: 3px 8px;
+  border-radius: 5px;
+  color: var(--accent-dark);
+  background: var(--soft);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.access-settings .access-status-pill.is-muted,
+.access-settings .access-token-status.is-muted {
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.access-settings .access-action-list {
+  display: grid;
+  gap: 8px;
+}
+
+.access-settings .access-action-list button {
+  width: 100%;
+  min-height: 70px;
+  justify-content: flex-start;
+  gap: 11px;
+  padding: 13px;
+  text-align: left;
+  border-color: var(--line);
+  background: var(--white);
+}
+
+.access-settings .access-action-list button:hover {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+
+.access-settings .access-action-list button > svg {
+  flex-shrink: 0;
+  color: var(--accent-dark);
+}
+
+.access-settings .access-action-list button > span {
+  min-width: 0;
+  flex: 1;
+}
+
+.access-settings .access-action-list b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.access-settings .access-action-list small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  margin-top: 3px;
+  line-height: 1.65;
+}
+
+.access-settings .settings-section form {
+  max-width: 760px;
+}
+
+.access-settings form,
+.access-settings fieldset,
+.access-settings .form-grid > *,
+.access-settings .access-form-grid > * {
+  min-width: 0;
+}
+
+.access-settings .access-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+}
+
+.access-settings .access-form-grid .access-full-width {
+  grid-column: 1 / -1;
+}
+
+.access-settings label {
+  line-height: 1.75;
+}
+
+.access-settings select {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.access-settings .access-form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.access-settings .access-form-actions p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.access-settings .access-agent-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+
+.access-settings .access-agent-list > span {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.access-settings .access-token-list {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.access-settings .access-token-row {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+.access-settings .access-token-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.access-settings .access-token-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 7px;
+}
+
+.access-settings .access-token-title > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.access-settings .access-token-row p,
+.access-settings .access-token-row small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  margin: 5px 0;
+}
+
+.access-settings .access-token-row .access-token-status {
+  display: inline-flex;
+}
+
+.access-settings .access-empty {
+  text-align: center;
+  padding: 24px 16px;
+  color: var(--muted);
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+
+.access-settings .access-section-gap {
+  margin-top: 24px;
+}
+
+.access-settings .access-subnav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.access-settings .access-subnav button {
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: var(--white);
+  padding: 8px 15px;
+}
+
+.access-settings .access-subnav button[aria-pressed="true"] {
+  color: var(--accent-dark);
+  background: var(--soft);
+  border-color: var(--accent);
+}
+
+.access-settings .settings-section .alert {
+  max-width: none;
+}
+
+.access-settings .settings-section hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 24px 0;
+}
+
+.access-settings .token-row,
+.access-settings .quick-actions {
+  flex-wrap: wrap;
+}
+
+.access-settings .token-row > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  .access-settings .access-two-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .access-settings .access-stat {
+    padding: 15px 13px;
+    gap: 10px;
+  }
+
+  .access-settings .access-stat strong {
+    font-size: 14px;
+  }
+
+  .access-settings .access-nav button {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  .access-settings .access-overview {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .access-settings .access-stat {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 95px;
+    padding: 13px 11px;
+    gap: 7px;
+  }
+
+  .access-settings .access-stat > svg:last-child {
+    display: none;
+  }
+
+  .access-settings .access-stat strong {
+    font-size: 13px;
+  }
+
+  .access-settings .access-stat small {
+    font-size: 10px;
+  }
+
+  .access-settings .access-nav {
+    margin-bottom: 22px;
+    gap: 3px;
+  }
+
+  .access-settings .access-nav button {
+    padding: 8px 12px;
+    min-height: 40px;
+  }
+
+  .access-settings .access-section-heading h2 {
+    font-size: 20px;
+  }
+
+  .access-settings .access-card,
+  .access-settings .settings-section {
+    padding: 20px 17px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+  }
+
+  .access-settings .access-two-column {
+    gap: 16px;
+  }
+
+  .access-settings .access-card-heading {
+    margin-bottom: 17px;
+    gap: 10px;
+  }
+
+  .access-settings .access-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .access-settings .access-copy-row {
+    flex-wrap: wrap;
+  }
+
+  .access-settings .access-copy-row input {
+    flex-basis: 100%;
+  }
+
+  .access-settings .access-copy-row button {
+    margin-left: auto;
+    min-height: 36px;
+  }
+
+  .access-settings .access-token-title {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .access-settings .access-inline-note {
+    padding: 11px 12px;
+  }
+
+  .access-settings .access-step-list li {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .access-settings .access-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .access-settings .access-stat {
+    display: flex;
+    min-height: 64px;
+    gap: 12px;
+  }
+
+  .access-settings .access-stat > svg:last-child {
+    display: block;
+  }
+}

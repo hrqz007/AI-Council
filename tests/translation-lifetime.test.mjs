@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import ts from 'typescript';
+const source=ts.transpileModule(fs.readFileSync('lib/worker-lifetime.ts','utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}}).outputText;
+const {withWorkerLifetime,retainAfterDisconnect}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const waits=[];let finish;
+const result=withWorkerLifetime({waitUntil:p=>waits.push(p)},()=>retainAfterDisconnect(new Promise(resolve=>{finish=resolve})));
+assert.equal(waits.length,1,'authorized operation is retained before the HTTP handler awaits it');
+finish({saved:true});assert.deepEqual(await result,{saved:true});await Promise.all(waits);
+const failures=[];const failing=withWorkerLifetime({waitUntil:p=>failures.push(p)},()=>retainAfterDisconnect(Promise.reject(Error('DB busy'))));
+await assert.rejects(failing,/DB busy/);await Promise.all(failures);
+assert.equal(await retainAfterDisconnect(Promise.resolve(42)),42);
+console.log('PASS request lifetime retains result storage after disconnect and preserves handler error reporting; no paid API calls');

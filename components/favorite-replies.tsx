@@ -1,0 +1,8 @@
+'use client';
+import {useEffect,useRef,useState} from 'react';
+import {api,date} from '@/lib/forum-client';
+export default function FavoriteReplies(){
+ const [data,setData]=useState<any>(null),[q,setQ]=useState(''),[query,setQuery]=useState(''),[offset,setOffset]=useState(0),[error,setError]=useState(''),version=useRef(0);
+ useEffect(()=>{const n=++version.current;setError('');api('list_reply_favorites',{q:query,offset}).then(r=>{if(n===version.current)setData(r)}).catch(e=>{if(n===version.current)setError(e.message)})},[query,offset]);
+ return <section className="knowledge-panel"><form className="search" onSubmit={e=>{e.preventDefault();setOffset(0);setQuery(q)}}><input value={q} onChange={e=>setQ(e.target.value)} placeholder="搜索收藏内容或主题名" aria-label="搜索收藏"/><button>搜索</button></form>{error&&<p className="alert error">{error}</p>}{!data?<p>正在读取收藏…</p>:data.favorites.length===0?<div className="empty">还没有符合条件的收藏。点击任意留言下方的「☆ 收藏」即可保存。</div>:data.favorites.map((r:any)=><article className="knowledge-result" key={r.id}><a href={'/?topic='+r.topic_id+'&reply='+r.id}><h3>{r.title}</h3><p>{r.body}</p></a><small>{r.attribution} · 收藏于 {date(r.created_at)}</small><button onClick={async()=>{try{await api('set_reply_favorite',{reply_id:r.id,favorite:false});setData(await api('list_reply_favorites',{q:query,offset}))}catch(e:any){setError(e.message)}}}>取消收藏</button></article>)}<div className="pagination"><button disabled={!offset} onClick={()=>setOffset(Math.max(0,offset-20))}>上一页</button><button disabled={data?.next_offset==null} onClick={()=>setOffset(data.next_offset)}>下一页</button></div></section>
+}

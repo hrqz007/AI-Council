@@ -1,0 +1,2 @@
+# 译文恢复工具（可选）
+仅在开通付费翻译并授权后台继续执行后使用。客户端从受控环境读取 FORUM_URL、FORUM_SITE_ACCESS_TOKEN 和 FORUM_TRANSLATION_RECOVERY_TOKEN。站点侧配置对应的 FORUM_TRANSLATION_RECOVERY_TOKEN_SHA256。不要提交这些值。本目录提供可选的 systemd 模板，默认不安装。只想使用讨论功能时无需配置。

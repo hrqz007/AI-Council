@@ -1,0 +1,123 @@
+/* Manuscript records share the forum palette and native discussion controls. */
+.writing-workspace{--ms-border:#d9e3e9;--ms-secondary:#344b60;color:var(--ink,#17283b);min-width:0;font-size:1rem;line-height:1.65;overflow-wrap:anywhere}
+.writing-workspace button,.writing-workspace select,.writing-workspace label,.writing-workspace input,.writing-workspace textarea{font-size:.9rem}
+.writing-workspace :is(h1,h2,h3),.writing-workspace .ms-row,.writing-workspace .ms-row:visited{color:var(--ink,#17283b)}
+.writing-workspace :is(h2,h3,p){letter-spacing:normal}
+.writing-workspace :is(input,textarea)::placeholder{color:var(--ms-secondary);opacity:1}
+.writing-workspace h2{font-size:1.13rem}
+.writing-workspace h3{font-size:1rem}
+.writing-workspace small,.writing-workspace time{font-size:.82rem;color:var(--ms-secondary);font-weight:400}
+.writing-workspace p{margin-bottom:8px}
+.writing-workspace select{appearance:none;padding-right:36px;background-image:linear-gradient(45deg,transparent 50%,#536678 50%),linear-gradient(135deg,#536678 50%,transparent 50%);background-position:calc(100% - 18px) 51%,calc(100% - 13px) 51%;background-size:5px 5px;background-repeat:no-repeat;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.writing-workspace button{flex-shrink:0}
+.writing-workspace :is(a,button) svg{flex:none}
+.writing-workspace :is(button[aria-pressed=true]){color:var(--accent-dark);background:var(--soft);border-color:#91c6cd;font-weight:600}
+.ms-header,.ms-flex,.ms-buttons,.ms-tabs,.ms-titleline,.ms-meta,.ms-tools,.ms-foot,.ms-file,.ms-entry>header,.ms-dialog form>header{display:flex;align-items:center;gap:10px}
+.ms-header,.ms-entry>header,.ms-dialog form>header{justify-content:space-between;align-items:flex-start}
+.ms-header{flex-wrap:wrap}
+.ms-header h1{margin:0 0 7px}
+.ms-header p,.ms-row p,.ms-muted{font-size:.93rem;color:var(--ms-secondary);margin-bottom:0}
+.ms-header .ms-buttons button{min-height:44px;padding:10px 15px}
+.ms-buttons,.ms-titleline,.ms-meta,.ms-tools,.ms-file,.ms-entry>header{flex-wrap:wrap}
+.ms-buttons{gap:8px}
+.ms-tabs{border-bottom:1px solid var(--ms-border);gap:24px;overflow:auto;scrollbar-width:thin}
+.writing-workspace .ms-tabs button{gap:8px;font-size:1rem;min-height:46px;padding:10px 2px 12px;color:var(--ms-secondary);background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0}
+.writing-workspace .ms-tabs button:focus-visible{outline-offset:-3px}
+.writing-workspace .ms-tabs button[aria-pressed=true],.writing-workspace .ms-tabs button:hover{color:var(--accent-dark);border-bottom-color:var(--accent)}
+.ms-tabs button span{font-size:.83rem;background:#e6f3f5;color:#166675;border-radius:5px;padding:0 6px}
+.ms-tools{margin:20px 0 16px}
+.ms-tools form{flex:1 1 280px;display:flex;align-items:center;border-radius:8px;min-width:0;border:1px solid var(--ms-border);padding:0 5px 0 12px;color:var(--ms-secondary)}
+.ms-tools form input{border:0;min-width:0;background:transparent}
+.ms-tools form button{min-height:32px;padding:4px 12px;border:0;background:var(--surface)}
+.ms-tools>button{min-height:44px}
+.ms-list,.ms-empty,.ms-panel{border:1px solid var(--ms-border);border-radius:10px;overflow:hidden}
+.ms-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid var(--ms-border)}
+.ms-row:hover{background:#f5fafb;text-decoration:none}
+.ms-titleline :is(h2,h3),.ms-entry h3{margin:0}
+.ms-titleline h3{font-weight:650;line-height:1.6;font-size:1.05rem}
+.ms-badge{display:inline-flex;flex:none;font-size:.875rem;align-items:center;padding:3px 9px;border-radius:5px;font-weight:600;background:#e5f3f4;color:#116474}
+.ms-amber{background:#fff1d7;color:#885512}
+.ms-meta{font-size:.875rem;color:var(--ms-secondary);gap:5px 18px;margin-top:8px}
+.ms-meta a{display:inline-flex;align-items:center;gap:6px}
+.ms-due{color:#a33d24;font-weight:600;font-size:.87rem}
+.ms-next,.ms-summary>p,.ms-row p{margin:6px 0 0}
+.ms-summary>p{font-size:.95rem;color:#394f61}
+.ms-list .pagination{margin:8px 18px;color:var(--ms-secondary)}
+.ms-list .pagination button:disabled{opacity:1;color:#41576b;background:var(--surface);border-color:var(--line);cursor:not-allowed}
+.ms-empty{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;padding:32px;background:linear-gradient(108deg,#f3f9fa,#fbfcfe);border-color:#dae8eb}
+.ms-icon{display:grid;place-items:center;width:56px;height:56px;background:#e0f0f2;border-radius:14px;color:#126e7a}
+.ms-empty h2{margin:0 0 6px}
+.ms-empty p{color:var(--ms-secondary);font-size:.95rem;margin:0;max-width:44em}
+.ms-empty button{color:var(--accent-dark);border-color:#b4d3d8}
+.ms-panel{margin:12px 0 24px}
+.ms-summary{padding:22px 24px;background:#f2f8fa}
+.ms-summary>.ms-buttons{margin-top:14px}
+.ms-panel>.ms-tabs{padding:0 22px}
+.ms-panel-body{padding:18px 24px 22px}
+.ms-panel-body>.ms-buttons{margin-bottom:12px}
+.ms-panel-body>.ms-buttons>button[aria-label="刷新稿件"]{margin-left:auto}
+.ms-entry{padding:16px 0;border-top:1px solid var(--ms-border)}
+.ms-entry:last-child{padding-bottom:0}
+.ms-entry>header{margin-bottom:10px;align-items:baseline}
+.ms-entry small{flex:none}
+.ms-lines,.ms-entry dd{white-space:pre-wrap;line-height:1.8}
+.ms-entry dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:8px 0 0;font-size:.93rem}
+.ms-entry dd{margin:0}
+.ms-entry dt{color:var(--ms-secondary)}
+.ms-file{font-size:.9rem;padding:9px 14px;border-radius:7px;background:var(--surface);margin-top:10px}
+.ms-file>span:first-of-type{flex:1 1 140px}
+.ms-file a,.ms-file summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.ms-file details[open]{flex-basis:100%}
+.ms-file code{display:block;padding:6px;white-space:normal}
+.ms-message,.ms-round{background:var(--soft);color:var(--accent-dark);border-radius:8px;padding:10px 16px;margin:12px 0;font-size:.93rem}
+.ms-round{color:var(--ink);padding:18px}
+.ms-report{background:white;padding:16px;border-radius:6px;margin-top:12px}
+.ms-round textarea{margin-top:10px}
+.ms-dialog{color:var(--ink);border:0;box-shadow:0 18px 72px #15263835;border-radius:13px;width:min(730px,94vw);max-height:92dvh;overflow-y:auto;margin:auto;padding:0}
+.ms-dialog::backdrop{background:#17283b63;backdrop-filter:blur(2px)}
+.ms-dialog form>header{padding:16px 24px;background:#fff;border-bottom:1px solid var(--line);align-items:center}
+.ms-dialog h2,.ms-dialog h3{margin:0}
+.ms-dialog .plain-fieldset{padding:4px 24px 16px;border:0;display:block}
+.ms-dialog .ms-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.ms-dialog .ms-pair>*{min-width:0}
+.ms-dialog .alert{margin:4px 24px}
+.ms-dialog .ms-foot{padding:16px 24px;background:var(--surface);border-top:1px solid var(--line)}
+.ms-dialog .ms-foot small{flex:1}
+.ms-dialog label{min-width:0}
+.ms-dialog p,.ms-projects,.ms-upload{font-size:.92rem}
+.ms-dialog p,.ms-projects,.ms-upload,.ms-dialog .ms-buttons{margin-top:14px}
+.ms-projects .ms-flex{margin:8px 0;justify-content:space-between}
+.ms-projects input{min-width:0}
+.ms-project-results{max-height:220px;overflow:auto}
+.ms-project-results button{display:flex;width:100%;justify-content:flex-start;text-align:left;margin:5px 0}
+.ms-upload summary{cursor:pointer;color:var(--accent-dark);padding:8px 0}
+.ms-check{display:flex;gap:10px;align-items:center;font-weight:400;margin:5px 0;padding:4px 8px}
+.ms-check input{width:18px;height:18px;min-height:0;margin:0;flex:none;accent-color:var(--accent)}
+.ms-warn{background:#873e20;color:white}
+.ms-warn:hover{background:#753619}
+@media(max-width:1080px){
+ .ms-empty{grid-template-columns:auto minmax(0,1fr);gap:16px;padding:24px}
+ .ms-empty button{grid-column:2;justify-self:start}
+ .ms-tools form{flex-basis:100%}
+}
+@media(max-width:640px){
+ .ms-header h1{font-size:1.5rem}
+ .ms-header .ms-buttons{margin-top:6px}
+ .ms-row{grid-template-columns:minmax(0,1fr) auto;padding:16px}
+ .ms-row time{display:none}
+ .ms-panel>.ms-tabs{padding:0 14px;gap:16px}
+ .ms-summary,.ms-panel-body,.ms-dialog form>header,.ms-dialog .ms-foot{padding:16px}
+ .ms-dialog .plain-fieldset{padding:0 16px 16px}
+ .ms-dialog .ms-pair{display:block}
+ .ms-dialog .ms-foot{flex-wrap:wrap}
+ .ms-dialog .ms-foot small{flex-basis:100%}
+ .ms-tools{gap:6px}
+ .ms-empty{padding:18px;display:block}
+ .ms-empty span{margin-bottom:12px}
+ .ms-empty button{margin-top:14px}
+ .writing-workspace .ms-tabs button{font-size:.93rem}
+ .ms-entry dl{grid-template-columns:1fr;gap:4px}
+ .ms-dialog :is(input,textarea,select){font-size:1rem}
+ .ms-entry>header{gap:6px}
+}
+.ms-report>button{margin-top:8px}

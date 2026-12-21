@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import ts from 'typescript';
+const source=ts.transpileModule(fs.readFileSync('lib/tool-error-diagnostic.ts','utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}}).outputText;
+const {toolErrorCategory}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+for(const [message,expected] of [['too many terms in compound SELECT','DB_COMPOUND_LIMIT'],['too many SQL variables','DB_PARAMETER_LIMIT'],['no such column: private','DB_SCHEMA_MISMATCH'],['UNIQUE constraint failed: secret.table','DB_CONSTRAINT'],['D1_ERROR: timed out','DB_TRANSIENT'],['https://private/?token=SECRET','UNCLASSIFIED']])assert.equal(toolErrorCategory(new Error(message)),expected);
+assert.equal(toolErrorCategory(new Error('wrapper',{cause:new Error('D1_ERROR: too many terms in compound SELECT')})),'DB_COMPOUND_LIMIT');
+const cycle=new Error('secret');cycle.cause=cycle;assert.equal(toolErrorCategory(cycle),'UNCLASSIFIED');
+assert.equal(toolErrorCategory({message:'token=SECRET'}),'UNCLASSIFIED');
+console.log('PASS safe tool error classification: nested causes, bounded cycles, no raw messages or secrets.');

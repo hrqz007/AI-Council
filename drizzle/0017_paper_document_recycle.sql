@@ -1,0 +1,1 @@
+ALTER TABLE `paper_documents` ADD `deleted_at` text;

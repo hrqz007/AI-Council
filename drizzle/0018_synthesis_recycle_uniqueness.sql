@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX `paper_documents_active_synthesis_idx` ON `paper_documents` (`paper_id`) WHERE "paper_documents"."kind" = 'SYNTHESIS' AND "paper_documents"."deleted_at" IS NULL;

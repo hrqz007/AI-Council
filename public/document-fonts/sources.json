@@ -1,0 +1,44 @@
+[
+  {
+    "file": "STIXTwoMath-Regular.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/stixtwomath/STIXTwoMath-Regular.ttf",
+    "sha256": "562551b15b836e6e01d1b7350909baf3c8c8d83260c1190fbf4544333e6936de",
+    "license": "SIL OFL 1.1; see OFL-STIXTwoMath.txt",
+    "modification": "Unmodified"
+  },
+  {
+    "file": "NotoSerifSC-Regular.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf",
+    "sha256": "18ae2bb9c108ecc465f1bb9462373250a290fe4fc57dec8cd16df59e8ada0e83",
+    "license": "SIL OFL 1.1",
+    "modification": "Static wght=400 instance; regular style names updated"
+  },
+  {
+    "file": "Tinos-Italic.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/tinos/Tinos-Italic.ttf",
+    "sha256": "5942266ed398b155d7dc23e36833e7ec6be988f2439bdbeb8ef1bede808eaa91",
+    "license": "SIL OFL 1.1",
+    "modification": "Unmodified"
+  },
+  {
+    "file": "Tinos-Bold.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/tinos/Tinos-Bold.ttf",
+    "sha256": "393269dbab8899f938db19783eca5eac92eb431f7ae0ab45b8349ca895f1a06b",
+    "license": "SIL OFL 1.1",
+    "modification": "Unmodified"
+  },
+  {
+    "file": "Tinos-BoldItalic.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/tinos/Tinos-BoldItalic.ttf",
+    "sha256": "a5de79f0fe863ea0954757acb3d47b3ccd0a930ce3dd5b97230cd3866790a06e",
+    "license": "SIL OFL 1.1",
+    "modification": "Unmodified"
+  },
+  {
+    "file": "Tinos-Regular.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/tinos/Tinos-Regular.ttf",
+    "sha256": "60a0e8ef0c04dd5dd69ffe91025fa2ae5836cbd35600a82ba031977557e2cb61",
+    "license": "SIL OFL 1.1",
+    "modification": "Unmodified"
+  }
+]

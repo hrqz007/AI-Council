@@ -1,0 +1,16 @@
+import {PAPER_SECTIONS,BRIEF_FIELDS} from './paper-contracts';
+import {type Runtime} from './forum';
+export const likeLiteral=(v:string)=>'%'+v.replace(/[\\%_]/g,'\\$&')+'%';
+export const paperSearchClause=`(p.metadata LIKE ? ESCAPE '\\' OR EXISTS (SELECT 1 FROM paper_readings r WHERE r.id=p.id AND (r.sections LIKE ? ESCAPE '\\' OR r.brief LIKE ? ESCAPE '\\' OR r.evidence LIKE ? ESCAPE '\\')) OR EXISTS (SELECT 1 FROM paper_documents d WHERE d.paper_id=p.id AND d.deleted_at IS NULL AND (d.title LIKE ? ESCAPE '\\' OR d.data LIKE ? ESCAPE '\\')))`;
+export async function paperSearchMatches(e:Runtime,p:any,q:string){
+ const needle=q.trim().toLocaleLowerCase(),matches:any[]=[];if(!needle)return matches;
+ const add=(value:any,location:string,url:string,details:any={})=>{const text=Array.isArray(value)?value.join(' · '):String(value??''),i=text.toLocaleLowerCase().indexOf(needle);if(i<0||matches.length>=12)return;matches.push({location,snippet:(i>55?'…':'')+text.slice(Math.max(0,i-55),i+needle.length+105)+(i+needle.length+105<text.length?'…':''),url,...details})};
+ const base='/?paper='+p.id,m=JSON.parse(p.metadata);for(const [k,v] of Object.entries(m))add(v,'元数据 · '+k,base);
+ const legacy=await e.DB.prepare('SELECT sections,brief,evidence FROM paper_readings WHERE id=?').bind(p.id).first<any>();
+ const reading=(d:any,docId?:string)=>{const suffix=docId?'&document='+docId:'',prefix=docId?'独立精读':'原有精读';for(const [k,v] of Object.entries(d.sections||{}))add(v,prefix+' · '+((PAPER_SECTIONS as any)[k]||k),base+'&tab='+(docId?'independent':'report')+suffix+'&section='+k,{document_id:docId??null,section:k});for(const [k,v] of Object.entries(d.brief||{}))add(v,prefix+'交接卡 · '+((BRIEF_FIELDS as any)[k]||k),base+'&tab='+(docId?'independent':'brief')+suffix+'&section=brief',{document_id:docId??null});for(const ev of d.evidence||[])add([ev.section,ev.figure_table,ev.quote,ev.explanation,ev.source_version].join(' '),prefix+' · 证据 '+ev.id,base+'&tab='+(docId?'independent':'evidence')+suffix+'&section=evidence&evidence='+encodeURIComponent(ev.id),{document_id:docId??null,evidence_id:ev.id,page:ev.page});};
+ if(legacy)reading({sections:JSON.parse(legacy.sections),brief:JSON.parse(legacy.brief),evidence:JSON.parse(legacy.evidence)});
+ // Only matching documents are loaded; result snippets stay bounded.
+ const rows=(await e.DB.prepare("SELECT id,kind,title,data FROM paper_documents WHERE paper_id=? AND deleted_at IS NULL AND (data LIKE ? ESCAPE '\\' OR title LIKE ? ESCAPE '\\') ORDER BY updated_at DESC LIMIT 12").bind(p.id,likeLiteral(q),likeLiteral(q)).all<any>()).results;
+ for(const d of rows){const data=JSON.parse(d.data),tab=d.kind==='TRANSLATION'?'chinese':d.kind==='SYNTHESIS'?'synthesis':'independent',url=base+'&tab='+tab+'&document='+d.id;add(d.title,'文稿标题',url,{document_id:d.id});if(d.kind==='READING')reading(data,d.id);else if(d.kind==='TRANSLATION'){for(const b of data.blocks)add([b.source,b.zh,b.explanation].join(' '),'中文对照 · 第 '+b.page+' 页 · '+b.heading,url+'&page='+b.page,{document_id:d.id,page:b.page});for(const term of data.glossary)add([term.en,term.zh,term.note].join(' '),'术语解释',url,{document_id:d.id})}else for(const [k,v] of Object.entries(data))add(v,'综合摘要 · '+k,url,{document_id:d.id});}
+ return matches;
+}

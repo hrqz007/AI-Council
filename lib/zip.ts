@@ -1,0 +1,9 @@
+// ZIP STORE (uncompressed), UTF-8 names, bounded by the caller. Never extracts files.
+const table=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=(n&1)?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+function crc32(b:Uint8Array){let c=0xffffffff;for(const x of b)c=table[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+export function makeZip(files:{name:string;bytes:Uint8Array}[]){const locals:Uint8Array[]=[],central:Uint8Array[]=[];let offset=0;
+ for(const file of files){if(file.name.startsWith('/')||file.name.split('/').some(x=>x==='..')||file.name.includes('\\'))throw new Error('Unsafe archive path');const name=new TextEncoder().encode(file.name),crc=crc32(file.bytes),head=new Uint8Array(30+name.length),v=new DataView(head.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint16(12,33,true);v.setUint32(14,crc,true);v.setUint32(18,file.bytes.length,true);v.setUint32(22,file.bytes.length,true);v.setUint16(26,name.length,true);head.set(name,30);locals.push(head,file.bytes);
+  const c=new Uint8Array(46+name.length),w=new DataView(c.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,0x800,true);w.setUint16(14,33,true);w.setUint32(16,crc,true);w.setUint32(20,file.bytes.length,true);w.setUint32(24,file.bytes.length,true);w.setUint16(28,name.length,true);w.setUint32(42,offset,true);c.set(name,46);central.push(c);offset+=head.length+file.bytes.length;
+ }
+ const centralSize=central.reduce((n,b)=>n+b.length,0),end=new Uint8Array(22),e=new DataView(end.buffer);e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,centralSize,true);e.setUint32(16,offset,true);const out=new Uint8Array(offset+centralSize+22);let n=0;for(const b of [...locals,...central,end]){out.set(b,n);n+=b.length}return out;
+}
